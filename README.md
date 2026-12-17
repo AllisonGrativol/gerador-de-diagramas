@@ -1,5 +1,7 @@
 # Gerador de Diagramas
 
+![Gerador de Diagramas](assets/banner.svg)
+
 Gerador de diagramas técnicos e fluxogramas de sistemas a partir de descrições estruturadas.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
