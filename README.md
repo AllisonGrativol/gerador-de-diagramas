@@ -2,55 +2,101 @@
 
 ![Gerador de Diagramas](assets/banner.svg)
 
-Gerador de diagramas técnicos e fluxogramas de sistemas a partir de descrições estruturadas.
+Gerador de diagramas técnicos e fluxogramas de sistemas a partir de descrições estruturadas. Você escreve as ligações em texto simples (`A -> B : rótulo`) e ele gera um **SVG bonito**, com caixas arredondadas, setas curvas com ponta, título e tema de cores — usando **só a biblioteca padrão do Python 3**, sem instalar nada.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17 (11 testes automatizados passando). É um MVP: funciona de verdade para fluxogramas simples, mas o layout é automático e básico (veja os limites abaixo).
 
-## Objetivo
+## O que ele faz
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+- Lê descrição em texto (uma ligação por linha) **ou** em JSON (`titulo`, `nos`, `setas`).
+- Layout automático em camadas (fluxo **vertical** ou **horizontal**), incluindo ciclos e ligações "para trás" (seta tracejada pela lateral) e auto-ligação.
+- 4 temas de cor: `azul`, `verde`, `roxo` e `escuro`.
+- Título no diagrama, rótulos nas setas, nós isolados e comentários com `#`.
+- Saída `.svg` válida, que abre no navegador e entra em qualquer documento.
 
-## Escopo planejado
+## Instalação
 
-- Parser de descrição, modelo de componentes, layout e exportação.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
-
-## Stack planejada
-
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
-
-## Estrutura
-
-```text
-.
-├── docs/
-│   └── architecture.md
-├── src/
-├── tests/
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
+Não precisa instalar dependências — só Python 3.10+.
 
 ```bash
 git clone https://github.com/AllisonGrativol/gerador-de-diagramas.git
 cd gerador-de-diagramas
 ```
 
+## Uso
+
+Crie um arquivo de descrição, por exemplo `meu-fluxo.txt`:
+
+```text
+titulo: Fluxo de estudos
+Escolher tema -> Assistir aula
+Assistir aula -> Fazer exercícios : praticar
+Fazer exercícios -> Revisar erros
+Revisar erros -> Fazer exercícios : repetir o que errou
+Revisar erros -> Descansar
+```
+
+Gere o diagrama:
+
+```bash
+python3 src/main.py meu-fluxo.txt -o diagrama.svg
+# Diagrama gerado: diagrama.svg (5 nós, 5 setas, tema azul)
+```
+
+Opções úteis:
+
+```bash
+python3 src/main.py examples/fluxo-de-estudos.txt -o examples/fluxo-de-estudos.svg --tema roxo
+python3 src/main.py --exemplo -o exemplo.svg --direcao horizontal --tema escuro
+python3 src/main.py entrada.json --titulo "Minha arquitetura"
+python3 src/main.py --help
+```
+
+Exemplo já gerado neste repositório: [`examples/fluxo-de-estudos.svg`](examples/fluxo-de-estudos.svg) (a partir de [`examples/fluxo-de-estudos.txt`](examples/fluxo-de-estudos.txt)).
+
+Formato JSON aceito:
+
+```json
+{"titulo": "Sistema", "nos": ["App", "API"],
+ "setas": [{"de": "App", "para": "API", "rotulo": "HTTPS"}]}
+```
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+# Ran 11 tests ... OK
+```
+
+## Limites honestos
+
+- Layout simples em camadas: em diagramas grandes ou muito ramificados, setas podem se cruzar — não há otimização avançada de posicionamento.
+- Um único formato de caixa (retângulo arredondado); sem formas diferentes (losango de decisão, cilindro etc.) nem imagens dentro dos nós.
+- Nomes de nós muito longos são cortados em até 3 linhas.
+- Só exporta SVG (sem PNG/PDF) e não tem editor visual — a edição é no arquivo de texto.
+
+## Estrutura
+
+```text
+.
+├── assets/banner.svg
+├── docs/architecture.md
+├── examples/            # descrição de exemplo + SVG gerado
+├── src/main.py          # ferramenta completa (parser, layout, SVG, CLI)
+├── tests/test_main.py
+├── .gitignore
+├── LICENSE
+├── PROMPT-MUSE.md
+└── README.md
+```
+
 ## Roadmap
 
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
+- [x] Menor caso de uso funcional (texto/JSON → SVG)
+- [x] Núcleo com testes automatizados
+- [x] Exemplo reproduzível de uso
+- [ ] Formas diferentes de nó (decisão, início/fim)
+- [ ] Exportar também PNG
 
 ## PROMPT PARA COLOCAR NO MUSE
 

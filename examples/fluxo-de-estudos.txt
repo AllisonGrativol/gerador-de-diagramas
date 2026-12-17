@@ -1,0 +1,6 @@
+titulo: Fluxo de estudos
+Escolher tema -> Assistir aula
+Assistir aula -> Fazer exercícios : praticar
+Fazer exercícios -> Revisar erros
+Revisar erros -> Fazer exercícios : repetir o que errou
+Revisar erros -> Descansar
