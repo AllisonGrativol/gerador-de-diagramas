@@ -2,6 +2,8 @@
 
 ![Gerador de Diagramas](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Gerador de Diagramas" width="120"></p>
+
 Gerador de diagramas técnicos e fluxogramas de sistemas a partir de descrições estruturadas. Você escreve as ligações em texto simples (`A -> B : rótulo`) e ele gera um **SVG bonito**, com caixas arredondadas, setas curvas com ponta, título e tema de cores — usando **só a biblioteca padrão do Python 3**, sem instalar nada.
 
 > **Status:** MVP funcional testado em 2026-12-17 (11 testes automatizados passando). É um MVP: funciona de verdade para fluxogramas simples, mas o layout é automático e básico (veja os limites abaixo).
